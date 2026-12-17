@@ -78,11 +78,24 @@ export const content: Record<Lang, Content> = {
         period: "Aug 2021 – Jun 2024",
         title: "Mid-level Front-end Developer",
         company: "Datavence",
+        summary:
+          "Built responsive web interfaces from Figma designs in TypeScript, with Material UI and Tailwind CSS for the UI and Redux for state. Worked in a Scrum team, planning in Jira and Trello and versioning on GitLab.",
+        stack: [
+          "TypeScript",
+          "Redux",
+          "Material UI",
+          "Tailwind CSS",
+          "Sass",
+          "PostgreSQL",
+        ],
       },
       {
         period: "Jun 2020 – Jan 2024",
         title: "Contributor",
         company: "Dev Seridó",
+        summary:
+          "Contributed front-end work to the community's web projects, building responsive pages in JavaScript and collaborating through Git and GitHub.",
+        stack: ["JavaScript", "Responsive web design", "Git", "GitHub"],
       },
       {
         period: "Apr 2019 – Aug 2021",
@@ -173,11 +186,24 @@ export const content: Record<Lang, Content> = {
         period: "ago 2021 – jun 2024",
         title: "Desenvolvedor Front-end Pleno",
         company: "Datavence",
+        summary:
+          "Desenvolvi interfaces web responsivas a partir de layouts no Figma, em TypeScript, com Material UI e Tailwind CSS na interface e Redux no estado. Trabalhei em time Scrum, com planejamento no Jira e no Trello e versionamento no GitLab.",
+        stack: [
+          "TypeScript",
+          "Redux",
+          "Material UI",
+          "Tailwind CSS",
+          "Sass",
+          "PostgreSQL",
+        ],
       },
       {
         period: "jun 2020 – jan 2024",
         title: "Colaborador",
         company: "Dev Seridó",
+        summary:
+          "Contribuí com o front-end dos projetos web da comunidade, criando páginas responsivas em JavaScript e colaborando via Git e GitHub.",
+        stack: ["JavaScript", "Web design responsivo", "Git", "GitHub"],
       },
       {
         period: "abr 2019 – ago 2021",

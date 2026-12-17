@@ -103,7 +103,7 @@ const Home: React.FC = () => {
         </a>
         <nav
           aria-label={t.nav.main}
-          className="flex items-center gap-[13px] text-[16px] sm:gap-[34px] sm:text-[21px]"
+          className="flex flex-wrap items-center justify-end gap-x-[13px] gap-y-[8px] text-[16px] sm:gap-x-[34px] sm:text-[21px]"
         >
           <a href="#experience" className="hover:text-primary">
             {t.nav.experience}
@@ -143,7 +143,7 @@ const Home: React.FC = () => {
           className={`${container} grid items-center gap-[55px] py-[55px] md:grid-cols-[1.618fr_1fr] md:py-[89px]`}
         >
           <div id="intro" className="flex flex-col items-start gap-[21px]">
-            <h1 className="font-display text-[55px] leading-none font-bold tracking-tight sm:text-[89px]">
+            <h1 className="font-display text-[55px] leading-none font-bold tracking-tight lg:text-[72px] xl:text-[89px]">
               Deyvid William
             </h1>
             <p className="font-display text-[21px] leading-[1.3] sm:text-[34px]">
@@ -168,7 +168,7 @@ const Home: React.FC = () => {
 
           <div
             id="portrait"
-            className="relative mx-auto w-full max-w-[377px] md:mr-0"
+            className="relative mx-auto w-[61.8%] max-w-[377px] md:mr-0 md:w-full"
           >
             <div
               aria-hidden
@@ -196,7 +196,7 @@ const Home: React.FC = () => {
                   className={`absolute inset-0 h-full w-full rounded-[21px] object-cover shadow-[0_8px_21px_rgb(70_15_140/0.25)] transition-[translate,rotate] duration-300 ease-out motion-reduce:transition-none ${
                     front === card
                       ? "z-10 group-hover:-translate-x-[13px] group-hover:-rotate-3 group-focus-visible:-translate-x-[13px] group-focus-visible:-rotate-3"
-                      : "group-hover:translate-x-[34px] group-hover:rotate-6 group-focus-visible:translate-x-[34px] group-focus-visible:rotate-6"
+                      : "group-hover:translate-x-[21px] group-hover:rotate-4 group-focus-visible:translate-x-[21px] group-focus-visible:rotate-4"
                   }`}
                 />
               ))}
@@ -215,9 +215,9 @@ const Home: React.FC = () => {
             {t.experience.map((role) => (
               <li
                 key={role.period}
-                className="grid gap-x-[34px] gap-y-[8px] border-t border-primary/40 py-[34px] md:grid-cols-[1fr_1.618fr_1.618fr] md:items-baseline"
+                className="grid gap-x-[34px] gap-y-[8px] border-t border-primary/40 py-[34px] lg:grid-cols-[1fr_1.618fr_1.618fr] lg:items-baseline"
               >
-                <p className="text-[16px] font-semibold text-ink/75 md:text-[21px]">
+                <p className="text-[16px] font-semibold text-ink/75 lg:text-[21px]">
                   {role.period}
                 </p>
                 <div>
@@ -247,7 +247,7 @@ const Home: React.FC = () => {
         </section>
 
         <section id="about" className={`${container} py-[55px] md:py-[89px]`}>
-          <div className="grid gap-[55px] md:grid-cols-[1fr_1.618fr]">
+          <div className="grid gap-[55px] lg:grid-cols-[1fr_1.618fr]">
             <div>
               <h2 className="font-display text-[34px] leading-tight font-bold sm:text-[55px]">
                 {t.about.title}
