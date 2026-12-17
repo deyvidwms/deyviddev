@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" role="img">
+  <!-- Greeting, played once after the hero fades in: the hand rises and waves while the
+       body sways, the head tilts and the face smiles; then everything settles back. -->
+  <style>
+    #body { transform-origin: 150px 400px; }
+    #head { transform-origin: 150px 280px; }
+    #wave { transform-box: fill-box; transform-origin: 50% 100%; transform: translateY(210px); }
+    .happy { opacity: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      #body, #head, #wave, .happy, .calm {
+        animation: 3s 0.9s ease-in-out both;
+      }
+      #body { animation-name: sway; }
+      #head { animation-name: tilt; }
+      #wave { animation-name: wave; }
+      .happy { animation-name: happy; }
+      .calm { animation-name: calm; }
+    }
+    @keyframes wave {
+      0% { transform: translateY(210px) rotate(-6deg); animation-timing-function: cubic-bezier(0.3, 1.4, 0.6, 1); }
+      16% { transform: translateY(0) rotate(4deg); }
+      26% { transform: translateY(-3px) rotate(16deg); }
+      36% { transform: translateY(0) rotate(-3deg); }
+      46% { transform: translateY(-3px) rotate(16deg); }
+      56% { transform: translateY(0) rotate(-3deg); }
+      66% { transform: translateY(-3px) rotate(14deg); }
+      76% { transform: translateY(0) rotate(0deg); animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4); }
+      100% { transform: translateY(210px) rotate(-6deg); }
+    }
+    @keyframes sway {
+      0%, 100% { transform: rotate(0deg); }
+      16% { transform: rotate(2deg) translateY(-2px); }
+      26% { transform: rotate(1deg); }
+      36% { transform: rotate(2.4deg) translateY(-2px); }
+      46% { transform: rotate(1deg); }
+      56% { transform: rotate(2.4deg) translateY(-2px); }
+      66% { transform: rotate(1deg); }
+      80% { transform: rotate(1.4deg); }
+    }
+    @keyframes tilt {
+      0%, 100% { transform: rotate(0deg); }
+      16% { transform: rotate(-7deg) translateY(-3px); }
+      26% { transform: rotate(-4deg); }
+      36% { transform: rotate(-8deg) translateY(-2px); }
+      46% { transform: rotate(-4deg); }
+      56% { transform: rotate(-8deg) translateY(-2px); }
+      66% { transform: rotate(-4deg); }
+      80% { transform: rotate(-5deg); }
+    }
+    @keyframes happy {
+      0%, 8%, 90%, 100% { opacity: 0; }
+      14%, 82% { opacity: 1; }
+    }
+    @keyframes calm {
+      0%, 8%, 90%, 100% { opacity: 1; }
+      14%, 82% { opacity: 0; }
+    }
+  </style>
+
+  <rect width="300" height="400" fill="#9C66E3"/>
+  <circle cx="150" cy="190" r="150" fill="#fff" opacity=".1"/>
+
+  <g id="body">
+    <!-- t-shirt and neck; the shirt runs past the frame so the sway never shows its edge -->
+    <path d="M22 430C22 335 72 312 118 304h64c46 8 96 31 96 126Z" fill="#3F4A5E"/>
+    <rect x="122" y="240" width="56" height="72" rx="22" fill="#C98F6B"/>
+    <ellipse cx="150" cy="304" rx="34" ry="15" fill="#C98F6B"/>
+    <path d="M114 301q36 34 72 0" fill="none" stroke="#2F3848" stroke-width="6" stroke-linecap="round"/>
+
+    <g id="head">
+      <circle cx="87" cy="194" r="15" fill="#D29A75"/>
+      <circle cx="213" cy="194" r="15" fill="#D29A75"/>
+      <rect x="88" y="100" width="124" height="172" rx="60" fill="#DDA882"/>
+      <!-- stubble -->
+      <path d="M94 222c6 34 28 50 56 50s50-16 56-50c-10 22-30 30-56 30s-46-8-56-30Z" fill="#3A2A26" opacity=".09"/>
+
+      <!-- curly hair -->
+      <g fill="#1F1B1D">
+        <path d="M84 182c-8-66 22-104 66-104s74 38 66 104c-4-24-12-40-24-50-24 12-60 12-84 0-12 10-20 26-24 50Z"/>
+        <circle cx="92" cy="142" r="17"/>
+        <circle cx="100" cy="116" r="22"/>
+        <circle cx="124" cy="98" r="23"/>
+        <circle cx="150" cy="93" r="23"/>
+        <circle cx="176" cy="98" r="23"/>
+        <circle cx="200" cy="116" r="22"/>
+        <circle cx="208" cy="142" r="17"/>
+        <circle cx="134" cy="120" r="19"/>
+        <circle cx="166" cy="120" r="19"/>
+      </g>
+
+      <!-- face -->
+      <g fill="none" stroke-linecap="round">
+        <path d="M106 168q16-8 32-2M162 166q16-6 32 2" stroke="#1F1B1D" stroke-width="7"/>
+        <path d="M150 198q-8 20 1 23" stroke="#B97F5E" stroke-width="4"/>
+      </g>
+
+      <!-- resting face -->
+      <g class="calm">
+        <ellipse cx="122" cy="192" rx="5.5" ry="6.5" fill="#1F1B1D"/>
+        <ellipse cx="178" cy="192" rx="5.5" ry="6.5" fill="#1F1B1D"/>
+        <path d="M130 240q20 14 40-2" fill="none" stroke="#7A3E3A" stroke-width="5" stroke-linecap="round"/>
+      </g>
+
+      <!-- greeting face: eyes squeezed into arcs, open smile -->
+      <g class="happy">
+        <path d="M111 197q11-13 22 0M167 197q11-13 22 0" fill="none" stroke="#1F1B1D" stroke-width="5" stroke-linecap="round"/>
+        <path d="M124 234h52q-26 34-52 0Z" fill="#6B2A2E" stroke="#6B2A2E" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M127 235h46q-23 13-46 0Z" fill="#fff"/>
+      </g>
+
+      <!-- glasses -->
+      <g fill="#fff" fill-opacity=".14" stroke="#111" stroke-width="6" stroke-linejoin="round">
+        <rect x="97" y="176" width="48" height="33" rx="9"/>
+        <rect x="155" y="176" width="48" height="33" rx="9"/>
+      </g>
+      <path d="M145 189h10M97 187l-12-4M203 187l12-4" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <g id="wave" fill="#DDA882">
+    <rect x="240" y="262" width="30" height="150" rx="15" fill="#D29A75"/>
+    <rect x="216" y="236" width="24" height="13" rx="6.5" transform="rotate(28 228 242)"/>
+    <rect x="231" y="200" width="11" height="40" rx="5.5"/>
+    <rect x="243.500" y="192" width="11" height="48" rx="5.5"/>
+    <rect x="256" y="195" width="11" height="45" rx="5.5"/>
+    <rect x="268.500" y="204" width="11" height="36" rx="5.5"/>
+    <rect x="229" y="226" width="52" height="52" rx="20"/>
+  </g>
+</svg>

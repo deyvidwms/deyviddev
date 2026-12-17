@@ -1,14 +1,57 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Roboto+Mono:ital,wght@0,100..700;1,100..700&display=swap');
 @import "tailwindcss";
 
+/* Palette: hue 266 at 55/89 (the two largest Fibonacci numbers under 100).
+   Type and spacing follow the same sequence: 8 13 21 34 55 89 144. */
 @theme {
-  --font-roboto-mono: "Roboto Mono", monospace;
-  --font-roboto-condensed: "Roboto Condensed", sans-serif;
+  --color-primary: #9c66e3;
+  --color-ink: #460f8c;
+  --color-paper: #f8f2ff;
+  --color-accent: #e3ce66;
 
-  --code-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url('/images/background.png');
-  --code-image-without-blur: url('/images/background-without-blur.png');
+  --font-display: "Funnel Display", system-ui, sans-serif;
+  --font-sans: "Funnel Sans", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background-color: #232425;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 21px;
+  line-height: 34px;
+}
+
+/* Every hover and state change on links and buttons eases over 300ms. */
+@layer base {
+  a,
+  button {
+    transition-property: color, background-color, border-color,
+      text-decoration-color;
+    transition-duration: 300ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    a,
+    button {
+      transition-duration: 0s;
+    }
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+::selection {
+  background-color: var(--color-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

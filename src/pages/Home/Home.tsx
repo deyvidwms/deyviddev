@@ -1,106 +1,301 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
-import { SplitText } from "gsap/all";
+
+const GITHUB = "https://github.com/deyvidwms";
+import { content, detectLang, saveLang, type Lang } from "./content";
+
+const LINKEDIN = "https://www.linkedin.com/in/deyvidwms/";
+
+type Card = "avatar" | "photo";
+
+const container = "mx-auto w-full max-w-[1220px] px-[21px] md:px-[34px]";
+const textLink =
+  "font-semibold underline decoration-accent decoration-[3px] underline-offset-[5px] hover:decoration-primary";
 
 const Home: React.FC = () => {
-  const techs = [
-    "React JS",
-    "TypeScript",
-    "Python",
-    "FastAPI",
-    "SQL",
-    "PostgreSQL",
-  ];
+  const [lang, setLang] = useState<Lang>(detectLang);
+  const t = content[lang];
+  const [front, setFront] = useState<Card>("avatar");
+  // Bumped each time the avatar returns to the front: a new URL restarts the SVG's wave.
+  const [waveRun, setWaveRun] = useState(0);
+  const cards = useRef<Record<Card, HTMLImageElement | null>>({
+    avatar: null,
+    photo: null,
+  });
+  const shuffling = useRef(false);
 
-  useGSAP(() => {
-    const tl = gsap.timeline();
+  useEffect(() => {
+    document.documentElement.lang = t.htmlLang;
+    document.title = t.pageTitle;
+  }, [t]);
 
-    tl.from("#image", {
-      opacity: 0,
-      y: 40,
-      duration: 1,
-      ease: "power3.out",
+  const { contextSafe } = useGSAP(() => {
+    // The one orchestrated moment: the hero settles in on load.
+    gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => {
+      gsap
+        .timeline({ defaults: { ease: "power3.out" } })
+        .from("#portrait", { opacity: 0, y: 34, duration: 0.89 })
+        .from(
+          "#intro > *",
+          { opacity: 0, y: 21, duration: 0.55, stagger: 0.13 },
+          "-=0.55",
+        );
     });
-
-    const subtitleSplit = new SplitText("#subtitle", { type: "lines" });
-
-    // Add spacing: start 0.5s after previous animation ends
-    tl.from(subtitleSplit.lines, {
-      opacity: 0,
-      yPercent: 100,
-      duration: 1,
-      ease: "expo.out",
-      stagger: 0.06,
-    }, "-=0.5");
-
-    const titleSplit = new SplitText("#title", { type: "chars, words" });
-
-    titleSplit.chars.forEach((char) => char.classList.add("text-gradient"));
-
-    // Add spacing: start 0.3s after previous animation ends
-    tl.from(titleSplit.chars, {
-      opacity: 0,
-      yPercent: 100,
-      duration: 0.5,
-      ease: "expo",
-      stagger: 0.06,
-    }, "-=0.5");
-
-    // Add spacing: start 0.4s after previous animation ends
-    tl.from("#techs > span", {
-      opacity: 0,
-      x: -40,
-      stagger: 0.15,
-      duration: 0.6,
-      ease: "power2.out",
-    }, "-=0.5");
   });
 
+  // Shuffle: the cards slide apart until they no longer overlap, swap order, then stack again.
+  const swapCards = () => {
+    if (shuffling.current) return;
+    const next: Card = front === "avatar" ? "photo" : "avatar";
+    const bringForward = () => {
+      setFront(next);
+      if (next === "avatar") setWaveRun((n) => n + 1);
+    };
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      bringForward();
+      return;
+    }
+    shuffling.current = true;
+    contextSafe(() =>
+      gsap
+        .timeline({
+          defaults: { duration: 0.34 },
+          onComplete: () => {
+            shuffling.current = false;
+          },
+        })
+        .to(cards.current[next], {
+          xPercent: 55,
+          rotate: 7,
+          ease: "power2.out",
+        })
+        .to(
+          cards.current[front],
+          { xPercent: -55, rotate: -7, ease: "power2.out" },
+          "<",
+        )
+        .call(bringForward)
+        .to(cards.current[next], {
+          xPercent: 0,
+          rotate: 0,
+          ease: "power2.inOut",
+        })
+        .to(
+          cards.current[front],
+          { xPercent: 0, rotate: 0, ease: "power2.inOut" },
+          "<",
+        ),
+    )();
+  };
+
   return (
-    <div className="bg-(image:--code-image) bg-no-repeat min-h-screen bg-cover flex flex-col items-center justify-center">
-      <div className="flex flex-col items-center justify-center gap-4">
-        <img
-          src="/images/my-image.jpeg"
-          alt="My Image"
-          className="w-48 h-48 rounded-full border-2 border-blue-500"
-          id="image"
-        />
-        <div className="flex flex-col gap-4 mx-4">
-          <div className="text-center">
-            <h2
-              className="text-white sm:text-xl md:text-2xl font-roboto-mono"
-              id="subtitle"
-            >
-              Hi, there! I'm{" "}
-              <span className="text-blue-500 font-bold">Deyvid William</span>,
-            </h2>
-            <h1
-              className="text-white text-4xl sm:text-3xl md:text-4xl font-bold uppercase"
-              id="title"
-            >
-              Mid FullStack Web Developer
-            </h1>
-          </div>
+    <div id="top" className="overflow-x-clip">
+      <header
+        className={`${container} flex items-center justify-end gap-[13px] py-[21px] sm:justify-between`}
+      >
+        <a
+          href="#top"
+          className="hidden font-display text-[21px] font-bold sm:block"
+        >
+          deyvid.dev.br
+        </a>
+        <nav
+          aria-label={t.nav.main}
+          className="flex items-center gap-[13px] text-[16px] sm:gap-[34px] sm:text-[21px]"
+        >
+          <a href="#experience" className="hover:text-primary">
+            {t.nav.experience}
+          </a>
+          <a href="#about" className="hover:text-primary">
+            {t.nav.about}
+          </a>
+          <a href="#contact" className="hover:text-primary">
+            {t.nav.contact}
+          </a>
           <div
-            className="flex flex-wrap justify-center items-center gap-4"
-            id="techs"
+            role="group"
+            aria-label={t.languageLabel}
+            className="flex overflow-hidden rounded-full border-2 border-ink text-[16px] font-semibold"
           >
-            {techs.map((tech, idx) => {
-              const mdHiddenClass = idx > 2 ? "md:block hidden" : "";
-              return (
-                <span
-                  key={tech}
-                  className={`text-white text-sm md:text-base bg-blue-500 rounded-full px-5 py-1 ${mdHiddenClass}`}
-                >
-                  {tech}
-                </span>
-              );
-            })}
+            {(["en", "pt"] as const).map((code) => (
+              <button
+                key={code}
+                type="button"
+                lang={content[code].htmlLang}
+                aria-pressed={lang === code}
+                onClick={() => {
+                  setLang(code);
+                  saveLang(code);
+                }}
+                className={`cursor-pointer px-[13px] uppercase ${lang === code ? "bg-ink text-paper" : "hover:bg-accent"}`}
+              >
+                {code}
+              </button>
+            ))}
           </div>
+        </nav>
+      </header>
+
+      <main>
+        <section
+          className={`${container} grid items-center gap-[55px] py-[55px] md:grid-cols-[1.618fr_1fr] md:py-[89px]`}
+        >
+          <div id="intro" className="flex flex-col items-start gap-[21px]">
+            <h1 className="font-display text-[55px] leading-none font-bold tracking-tight sm:text-[89px]">
+              Deyvid William
+            </h1>
+            <p className="font-display text-[21px] leading-[1.3] sm:text-[34px]">
+              {t.hero.lead}
+            </p>
+            <p className="max-w-[34em]">{t.hero.body}</p>
+            <div className="mt-[13px] flex flex-wrap gap-[13px]">
+              <a
+                href="#experience"
+                className="rounded-full bg-ink px-[34px] py-[13px] font-semibold text-paper hover:bg-primary hover:text-ink"
+              >
+                {t.hero.seeExperience}
+              </a>
+              <a
+                href={LINKEDIN}
+                className="rounded-full border-2 border-ink px-[34px] py-[11px] font-semibold hover:bg-accent"
+              >
+                {t.hero.linkedin}
+              </a>
+            </div>
+          </div>
+
+          <div
+            id="portrait"
+            className="relative mx-auto w-full max-w-[377px] md:mr-0"
+          >
+            <div
+              aria-hidden
+              className="absolute inset-0 -translate-x-[13px] translate-y-[13px] rounded-[21px] bg-accent"
+            />
+            {/* Two stacked cards: hover fans them apart, click brings the other to the front. */}
+            <button
+              type="button"
+              onClick={swapCards}
+              aria-label={`${t.hero.portraitAlt}. ${front === "avatar" ? t.hero.showPhoto : t.hero.showAvatar}`}
+              className="group relative block aspect-3/4 w-full cursor-pointer rounded-[21px]"
+            >
+              {(["avatar", "photo"] as const).map((card) => (
+                <img
+                  key={card}
+                  ref={(el) => {
+                    cards.current[card] = el;
+                  }}
+                  src={
+                    card === "photo"
+                      ? "/images/portrait.jpg"
+                      : `/images/avatar.svg${waveRun ? `?wave=${waveRun}` : ""}`
+                  }
+                  alt=""
+                  className={`absolute inset-0 h-full w-full rounded-[21px] object-cover shadow-[0_8px_21px_rgb(70_15_140/0.25)] transition-[translate,rotate] duration-300 ease-out motion-reduce:transition-none ${
+                    front === card
+                      ? "z-10 group-hover:-translate-x-[13px] group-hover:-rotate-3 group-focus-visible:-translate-x-[13px] group-focus-visible:-rotate-3"
+                      : "group-hover:translate-x-[34px] group-hover:rotate-6 group-focus-visible:translate-x-[34px] group-focus-visible:rotate-6"
+                  }`}
+                />
+              ))}
+            </button>
+          </div>
+        </section>
+
+        <section
+          id="experience"
+          className={`${container} py-[55px] md:py-[89px]`}
+        >
+          <h2 className="font-display text-[34px] leading-tight font-bold sm:text-[55px]">
+            {t.experienceTitle}
+          </h2>
+          <ol className="mt-[34px]">
+            {t.experience.map((role) => (
+              <li
+                key={role.period}
+                className="grid gap-x-[34px] gap-y-[8px] border-t border-primary/40 py-[34px] md:grid-cols-[1fr_1.618fr_1.618fr] md:items-baseline"
+              >
+                <p className="text-[16px] font-semibold text-ink/75 md:text-[21px]">
+                  {role.period}
+                </p>
+                <div>
+                  <h3 className="font-display text-[34px] leading-[1.15] font-semibold">
+                    {role.title}
+                  </h3>
+                  <p>{role.company}</p>
+                </div>
+                <div>
+                  {role.summary && <p>{role.summary}</p>}
+                  {role.stack && (
+                    <p className="text-[16px] text-ink/75">
+                      {role.stack.join(", ")}
+                    </p>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p className="border-t border-primary/40 pt-[34px]">
+            {t.sideProjects[0]}
+            <a href={`${GITHUB}?tab=repositories`} className={textLink}>
+              GitHub
+            </a>
+            {t.sideProjects[1]}
+          </p>
+        </section>
+
+        <section id="about" className={`${container} py-[55px] md:py-[89px]`}>
+          <div className="grid gap-[55px] md:grid-cols-[1fr_1.618fr]">
+            <div>
+              <h2 className="font-display text-[34px] leading-tight font-bold sm:text-[55px]">
+                {t.about.title}
+              </h2>
+              <p className="mt-[21px]">{t.about.bio}</p>
+              <p className="mt-[21px]">{t.about.education}</p>
+            </div>
+            <dl className="grid content-start gap-[34px] sm:grid-cols-3">
+              {t.stack.map((group) => (
+                <div
+                  key={group.area}
+                  className="border-t-[3px] border-primary pt-[13px]"
+                >
+                  <dt className="font-display font-semibold">{group.area}</dt>
+                  {group.tools.map((tool) => (
+                    <dd key={tool}>{tool}</dd>
+                  ))}
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      </main>
+
+      <footer id="contact" className="bg-ink text-paper">
+        <div className={`${container} py-[89px]`}>
+          <h2 className="max-w-[13em] font-display text-[34px] leading-[1.1] font-bold sm:text-[55px]">
+            {t.contact.title}
+          </h2>
+          <div className="mt-[34px] flex flex-wrap gap-[13px]">
+            <a
+              href={LINKEDIN}
+              className="rounded-full bg-accent px-[34px] py-[13px] font-semibold text-ink hover:bg-paper"
+            >
+              {t.contact.linkedin}
+            </a>
+            <a
+              href={GITHUB}
+              className="rounded-full border-2 border-paper px-[34px] py-[11px] font-semibold hover:bg-paper hover:text-ink"
+            >
+              {t.contact.github}
+            </a>
+          </div>
+          <p className="mt-[89px] text-[16px] text-paper/75">
+            © {new Date().getFullYear()} Deyvid William
+          </p>
         </div>
-      </div>
+      </footer>
     </div>
   );
 };
