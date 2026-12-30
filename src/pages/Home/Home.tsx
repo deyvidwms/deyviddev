@@ -215,7 +215,7 @@ const Home: React.FC = () => {
             {t.experience.map((role) => (
               <li
                 key={role.period}
-                className="grid gap-x-[34px] gap-y-[8px] border-t border-primary/40 py-[34px] lg:grid-cols-[1fr_1.618fr_1.618fr] lg:items-baseline"
+                className="grid gap-x-[34px] gap-y-[8px] border-t border-primary/40 py-[34px] lg:grid-cols-[1fr_1.618fr_2.618fr] lg:items-baseline"
               >
                 <p className="text-[16px] font-semibold text-ink/75 lg:text-[21px]">
                   {role.period}
@@ -226,8 +226,10 @@ const Home: React.FC = () => {
                   </h3>
                   <p>{role.company}</p>
                 </div>
-                <div>
-                  {role.summary && <p>{role.summary}</p>}
+                <div className="flex flex-col gap-[13px]">
+                  {role.summary.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
                   {role.stack && (
                     <p className="text-[16px] text-ink/75">
                       {role.stack.join(", ")}
