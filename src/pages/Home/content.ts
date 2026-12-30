@@ -76,7 +76,7 @@ export const content: Record<Lang, Content> = {
       },
       {
         period: "Jun 2024 – Sep 2025",
-        title: "Full Stack Developer",
+        title: "Mid-level Full Stack Developer",
         company: "Instituto Metrópole Digital, UFRN",
         summary: [
           "I was an invited specialist on research projects with a multinational technology company. I integrated AI into web applications that analyze vulnerabilities and spot false positives reported by tools such as Snyk, so teams could focus on the real flaws.",
@@ -111,10 +111,10 @@ export const content: Record<Lang, Content> = {
       },
       {
         period: "Apr 2019 – Aug 2021",
-        title: "Web Developer",
+        title: "Junior Web Developer",
         company: "Lamp Soluções Inteligentes",
         summary: [
-          "I delivered more than 10 corporate sites, online stores and web systems for local businesses. One of them, a ticketing system for vaquejada (Brazilian rodeo) entries, handled more than R$75,000 per event.",
+          "I joined as an intern and was promoted to junior developer. I delivered more than 10 corporate sites, online stores and web systems for local businesses. One of them, a ticketing system for vaquejada (Brazilian rodeo) entries, handled more than R$75,000 per event.",
         ],
         stack: ["HTML", "CSS", "JavaScript", "PHP", "Laravel", "WordPress"],
       },
@@ -196,7 +196,7 @@ export const content: Record<Lang, Content> = {
       },
       {
         period: "jun 2024 – set 2025",
-        title: "Desenvolvedor Full Stack",
+        title: "Desenvolvedor Full Stack Pleno",
         company: "Instituto Metrópole Digital, UFRN",
         summary: [
           "Atuei como especialista convidado em projetos de pesquisa com uma multinacional de tecnologia. Integrei IA a aplicações web que analisam vulnerabilidades e identificam falsos positivos apontados por ferramentas como o Snyk, para que os times focassem nas falhas reais.",
@@ -231,10 +231,10 @@ export const content: Record<Lang, Content> = {
       },
       {
         period: "abr 2019 – ago 2021",
-        title: "Desenvolvedor Web",
+        title: "Desenvolvedor Web Júnior",
         company: "Lamp Soluções Inteligentes",
         summary: [
-          "Entreguei mais de 10 sites corporativos, e-commerces e sistemas web para empresas da região. Um deles, de venda de senhas de vaquejada, movimentava mais de R$\u00a075 mil por evento.",
+          "Entrei como estagiário e fui promovido a desenvolvedor júnior. Entreguei mais de 10 sites corporativos, e-commerces e sistemas web para empresas da região. Um deles, de venda de senhas de vaquejada, movimentava mais de R$\u00a075 mil por evento.",
         ],
         stack: ["HTML", "CSS", "JavaScript", "PHP", "Laravel", "WordPress"],
       },
